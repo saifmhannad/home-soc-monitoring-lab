@@ -1,0 +1,114 @@
+<!--
+  Home SOC Monitoring Lab - custom Wazuh detection rules
+  Location on soc-server: /var/ossec/etc/rules/home_soc_lab_rules.xml
+  Wazuh version: 4.14.11
+  Custom rule IDs: 100100-100108 (v2) (100000+ is the range reserved for local rules)
+
+  Lab context:
+    192.168.50.1  = approved admin source (Windows host via VirtualBox NAT port forward)
+    192.168.50.10 = soc-server (Wazuh manager)
+    192.168.50.20 = endpoint-01 (monitored Ubuntu endpoint)
+    labtest       = low-privilege test account used only for authorized lab tests
+-->
+
+<group name="home_soc_lab,">
+
+  <!-- D1: Multiple failed SSH logins from one source (built-in 5712 needs 8; lab uses 3) -->
+  <rule id="100100" level="10" frequency="3" timeframe="120">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_srcip />
+    <description>Home SOC Lab: 3 or more failed SSH logins from $(srcip) within 2 minutes</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>lab_ssh_bruteforce,</group>
+  </rule>
+
+  <!-- D2: Successful SSH login from the same source after D1 fired -->
+  <rule id="100101" level="12" timeframe="300">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>100100</if_matched_sid>
+    <same_srcip />
+    <description>Home SOC Lab: successful SSH login for $(dstuser) from $(srcip) after repeated failures</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+    <group>lab_ssh_success_after_failures,</group>
+  </rule>
+
+  <!-- D3 (v2): allowlist first, then flag everything else.
+       v1 used <srcip>!192.168.50.1</srcip> and fired on the wrong logins in live testing,
+       so v2 uses an explicit allowlist rule (100108) evaluated before the catch-all (100102). -->
+  <rule id="100108" level="3">
+    <if_sid>5715</if_sid>
+    <srcip>192.168.50.1</srcip>
+    <description>Home SOC Lab: SSH login for $(dstuser) from approved admin source $(srcip)</description>
+    <group>lab_approved_login_source,</group>
+  </rule>
+
+  <rule id="100102" level="8">
+    <if_sid>5715</if_sid>
+    <description>Home SOC Lab: SSH login for $(dstuser) from unusual internal IP $(srcip) (approved admin source is 192.168.50.1)</description>
+    <mitre>
+      <id>T1021.004</id>
+    </mitre>
+    <group>lab_unusual_login_source,</group>
+  </rule>
+
+  <!-- D4 (v2): sudo used by the test account. v1 only listened to 5402, but a user's
+       FIRST sudo is rule 5403 ("First time user executed sudo"), so it was missed. -->
+  <rule id="100103" level="7">
+    <if_sid>5402, 5403</if_sid>
+    <regex>\slabtest\s+:\s+TTY=</regex>
+    <description>Home SOC Lab: sudo command executed by test account labtest</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>lab_sudo_test_user,</group>
+  </rule>
+
+  <!-- D5: New local user created (wraps built-in 5902 with lab context and higher severity) -->
+  <rule id="100104" level="10">
+    <if_sid>5902</if_sid>
+    <description>Home SOC Lab: new local user account created on endpoint</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>lab_new_user,</group>
+  </rule>
+
+  <!-- D5b: Local user or group deleted (wraps built-in 5903) -->
+  <rule id="100105" level="6">
+    <if_sid>5903</if_sid>
+    <description>Home SOC Lab: local user or group deleted on endpoint</description>
+    <mitre>
+      <id>T1531</id>
+    </mitre>
+    <group>lab_user_deleted,</group>
+  </rule>
+
+  <!-- D6: Critical identity / privilege / SSH config file modified (FIM) -->
+  <rule id="100106" level="12">
+    <if_sid>550</if_sid>
+    <regex type="pcre2">File '/etc/(passwd|shadow|group|gshadow|sudoers|ssh/sshd_config)' modified</regex>
+    <description>Home SOC Lab: critical system file modified</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1565.001</id>
+    </mitre>
+    <group>lab_critical_file_change,</group>
+  </rule>
+
+  <!-- D6b: Harmless lab test file modified (FIM test scenario) -->
+  <rule id="100107" level="7">
+    <if_sid>550</if_sid>
+    <regex type="pcre2">File '/opt/soc-lab/</regex>
+    <description>Home SOC Lab: monitored lab test file modified</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+    <group>lab_fim_test,</group>
+  </rule>
+
+</group>

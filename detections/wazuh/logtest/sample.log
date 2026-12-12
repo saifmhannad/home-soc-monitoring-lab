@@ -1,0 +1,9 @@
+Dec 11 16:29:00 endpoint-01 sshd[29999]: Accepted password for labtest from 192.168.50.1 port 49999 ssh2
+Dec 11 16:30:01 endpoint-01 sshd[30001]: Failed password for labtest from 192.168.50.10 port 50001 ssh2
+Dec 11 16:30:03 endpoint-01 sshd[30001]: Failed password for labtest from 192.168.50.10 port 50001 ssh2
+Dec 11 16:30:05 endpoint-01 sshd[30001]: Failed password for labtest from 192.168.50.10 port 50001 ssh2
+Dec 11 16:30:10 endpoint-01 sshd[30002]: Accepted password for labtest from 192.168.50.10 port 50002 ssh2
+Dec 11 16:31:00 endpoint-01 sshd[30003]: Accepted password for endpadmin from 192.168.50.30 port 50003 ssh2
+Dec 11 16:31:30 endpoint-01 sudo[30004]:  labtest : TTY=pts/1 ; PWD=/home/labtest ; USER=root ; COMMAND=/usr/bin/id
+Dec 11 16:31:44 endpoint-01 sudo[30005]:  labtest : PWD=/home/labtest ; USER=root ; COMMAND=/usr/bin/id
+Dec 11 16:31:50 endpoint-01 sudo[30006]: endpadmin : TTY=pts/0 ; PWD=/home/endpadmin ; USER=root ; COMMAND=/usr/bin/id

@@ -1,0 +1,9 @@
+# Home SOC Monitoring Lab - Python requirements
+#
+# scripts/auth_log_analyzer.py uses ONLY the Python 3.8+ standard library,
+# so nothing needs to be installed to run it or its tests:
+#     python3 scripts/auth_log_analyzer.py test-data/sample_auth.log
+#     python3 -m unittest discover -s tests -v
+#
+# Optional, only if you prefer pytest as the test runner:
+# pytest>=8.0

@@ -1,0 +1,48 @@
+test_bruteforce_alert_at_threshold (test_auth_log_analyzer.TestAnalysis.test_bruteforce_alert_at_threshold) ... ok
+test_bruteforce_counts_per_ip_not_globally (test_auth_log_analyzer.TestAnalysis.test_bruteforce_counts_per_ip_not_globally) ... ok
+test_counts_by_ip_and_user (test_auth_log_analyzer.TestAnalysis.test_counts_by_ip_and_user) ... ok
+test_malformed_lines_are_counted_and_skipped (test_auth_log_analyzer.TestAnalysis.test_malformed_lines_are_counted_and_skipped) ... ok
+test_new_user_alert (test_auth_log_analyzer.TestAnalysis.test_new_user_alert) ... ok
+test_no_alert_below_threshold (test_auth_log_analyzer.TestAnalysis.test_no_alert_below_threshold) ... ok
+test_no_alert_when_failures_spread_outside_window (test_auth_log_analyzer.TestAnalysis.test_no_alert_when_failures_spread_outside_window) ... ok
+test_no_unusual_ip_alerts_without_allowlist (test_auth_log_analyzer.TestAnalysis.test_no_unusual_ip_alerts_without_allowlist) ... ok
+test_repeated_failure_accounts (test_auth_log_analyzer.TestAnalysis.test_repeated_failure_accounts) ... ok
+test_success_after_failures (test_auth_log_analyzer.TestAnalysis.test_success_after_failures) ... ok
+test_success_from_different_ip_is_not_success_after_failures (test_auth_log_analyzer.TestAnalysis.test_success_from_different_ip_is_not_success_after_failures) ... ok
+test_unusual_source_ip_with_allowlist (test_auth_log_analyzer.TestAnalysis.test_unusual_source_ip_with_allowlist) ... ok
+test_watched_user_sudo_only (test_auth_log_analyzer.TestAnalysis.test_watched_user_sudo_only) ... ok
+test_cli_rejects_zero_threshold (test_auth_log_analyzer.TestCommandLine.test_cli_rejects_zero_threshold) ... ok
+test_exit_code_1_when_alerts_on_sample (test_auth_log_analyzer.TestCommandLine.test_exit_code_1_when_alerts_on_sample) ... ok
+test_exit_code_2_for_missing_file (test_auth_log_analyzer.TestCommandLine.test_exit_code_2_for_missing_file) ... ok
+test_json_output_is_valid (test_auth_log_analyzer.TestCommandLine.test_json_output_is_valid) ... ok
+test_bad_allow_ip (test_auth_log_analyzer.TestInputValidation.test_bad_allow_ip) ... ok
+test_bad_threshold (test_auth_log_analyzer.TestInputValidation.test_bad_threshold) ... ok
+test_bad_window (test_auth_log_analyzer.TestInputValidation.test_bad_window) ... ok
+test_directory_instead_of_file (test_auth_log_analyzer.TestInputValidation.test_directory_instead_of_file) ... ok
+test_empty_path (test_auth_log_analyzer.TestInputValidation.test_empty_path) ... ok
+test_missing_file (test_auth_log_analyzer.TestInputValidation.test_missing_file) ... ok
+test_non_utf8_bytes_do_not_crash (test_auth_log_analyzer.TestInputValidation.test_non_utf8_bytes_do_not_crash) ... ok
+test_accepted_password (test_auth_log_analyzer.TestParseLine.test_accepted_password) ... ok
+test_blank_line_returns_none (test_auth_log_analyzer.TestParseLine.test_blank_line_returns_none) ... ok
+test_failed_password_classic_single_digit_day (test_auth_log_analyzer.TestParseLine.test_failed_password_classic_single_digit_day) ... ok
+test_failed_password_classic_syslog (test_auth_log_analyzer.TestParseLine.test_failed_password_classic_syslog) ... ok
+test_failed_password_invalid_user (test_auth_log_analyzer.TestParseLine.test_failed_password_invalid_user) ... ok
+test_failed_password_iso (test_auth_log_analyzer.TestParseLine.test_failed_password_iso) ... ok
+test_garbage_line_raises (test_auth_log_analyzer.TestParseLine.test_garbage_line_raises) ... ok
+test_malformed_ip_is_dropped_not_trusted (test_auth_log_analyzer.TestParseLine.test_malformed_ip_is_dropped_not_trusted) ... ok
+test_parenthesised_program_name_is_valid_but_ignored (test_auth_log_analyzer.TestParseLine.test_parenthesised_program_name_is_valid_but_ignored) ... ok
+test_sudo_with_tty (test_auth_log_analyzer.TestParseLine.test_sudo_with_tty) ... ok
+test_sudo_without_tty (test_auth_log_analyzer.TestParseLine.test_sudo_without_tty) ... ok
+test_uninteresting_line_returns_none (test_auth_log_analyzer.TestParseLine.test_uninteresting_line_returns_none) ... ok
+test_useradd_and_userdel (test_auth_log_analyzer.TestParseLine.test_useradd_and_userdel) ... ok
+test_sample_reproduces_lab_findings (test_auth_log_analyzer.TestRealSample.test_sample_reproduces_lab_findings) ... ok
+test_bad_timestamp_raises (test_auth_log_analyzer.TestTimestamps.test_bad_timestamp_raises) ... ok
+test_classic_single_digit_day_with_double_space (test_auth_log_analyzer.TestTimestamps.test_classic_single_digit_day_with_double_space) ... ok
+test_classic_syslog_uses_given_year (test_auth_log_analyzer.TestTimestamps.test_classic_syslog_uses_given_year) ... ok
+test_iso_timestamp_is_utc (test_auth_log_analyzer.TestTimestamps.test_iso_timestamp_is_utc) ... ok
+test_iso_z_suffix (test_auth_log_analyzer.TestTimestamps.test_iso_z_suffix) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.025s
+
+OK

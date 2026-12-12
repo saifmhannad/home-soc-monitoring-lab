@@ -1,0 +1,23 @@
+# Never commit secrets or VM files
+*.pem
+*.key
+id_rsa*
+.env
+*.vdi
+*.vmdk
+*.ova
+*.iso
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Local lab credentials
+*.local.txt
+notes/credentials*
+*.local.*
+wazuh-install-files.tar
+wazuh-passwords.txt
+*.pyc
+
+# Personal build log and local notes (not part of the published project)
+notes/

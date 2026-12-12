@@ -1,0 +1,321 @@
+{
+  "source_file": "test-data/sample_auth.log",
+  "lines_total": 77,
+  "lines_parsed": 77,
+  "lines_skipped": 0,
+  "failed_by_ip": {
+    "192.168.50.10": 4
+  },
+  "failed_by_user": {
+    "labtest": 4
+  },
+  "repeated_failure_accounts": {
+    "labtest": {
+      "failures": 4,
+      "first": "2026-12-11T16:31:25.667680+00:00",
+      "last": "2026-12-11T16:31:40.605986+00:00"
+    }
+  },
+  "events": [
+    {
+      "timestamp": "2026-12-11T16:04:26.510643+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "endpadmin",
+      "src_ip": null,
+      "detail": "as root: /usr/sbin/adduser --gecos  labtest (tty pts/0)",
+      "line_no": 1
+    },
+    {
+      "timestamp": "2026-12-11T16:04:31.054026+00:00",
+      "host": "endpoint-01",
+      "kind": "user_added",
+      "user": "labtest",
+      "src_ip": null,
+      "detail": "",
+      "line_no": 6
+    },
+    {
+      "timestamp": "2026-12-11T16:05:18.531579+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "endpadmin",
+      "src_ip": null,
+      "detail": "as root: /usr/sbin/usermod -aG sudo labtest (tty pts/0)",
+      "line_no": 10
+    },
+    {
+      "timestamp": "2026-12-11T16:06:23.560049+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_accepted",
+      "user": "labtest",
+      "src_ip": "192.168.50.1",
+      "detail": "password",
+      "line_no": 15
+    },
+    {
+      "timestamp": "2026-12-11T16:07:11.616200+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "labtest",
+      "src_ip": null,
+      "detail": "as root: /usr/bin/id (tty pts/1)",
+      "line_no": 17
+    },
+    {
+      "timestamp": "2026-12-11T16:07:42.651368+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "endpadmin",
+      "src_ip": null,
+      "detail": "as root: /usr/sbin/useradd -m -s /bin/bash tempuser (tty pts/0)",
+      "line_no": 20
+    },
+    {
+      "timestamp": "2026-12-11T16:07:42.663519+00:00",
+      "host": "endpoint-01",
+      "kind": "user_added",
+      "user": "tempuser",
+      "src_ip": null,
+      "detail": "",
+      "line_no": 23
+    },
+    {
+      "timestamp": "2026-12-11T16:07:47.686134+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "endpadmin",
+      "src_ip": null,
+      "detail": "as root: /usr/sbin/userdel -r tempuser (tty pts/0)",
+      "line_no": 25
+    },
+    {
+      "timestamp": "2026-12-11T16:07:47.698135+00:00",
+      "host": "endpoint-01",
+      "kind": "user_deleted",
+      "user": "tempuser",
+      "src_ip": null,
+      "detail": "",
+      "line_no": 27
+    },
+    {
+      "timestamp": "2026-12-11T16:07:52.723470+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "endpadmin",
+      "src_ip": null,
+      "detail": "as root: /usr/bin/tee -a /opt/soc-lab/fim-test.txt (tty pts/0)",
+      "line_no": 31
+    },
+    {
+      "timestamp": "2026-12-11T16:10:30.614215+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_accepted",
+      "user": "labtest",
+      "src_ip": "192.168.50.10",
+      "detail": "password",
+      "line_no": 34
+    },
+    {
+      "timestamp": "2026-12-11T16:11:49.287656+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_disconnect",
+      "user": "labtest",
+      "src_ip": "192.168.50.10",
+      "detail": "",
+      "line_no": 37
+    },
+    {
+      "timestamp": "2026-12-11T16:22:41.512836+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "endpadmin",
+      "src_ip": null,
+      "detail": "as root: /usr/bin/journalctl -u ssh --since '2026-12-11 16:04' --until '2026-12-11 16:07' --no-pager (tty pts/0)",
+      "line_no": 39
+    },
+    {
+      "timestamp": "2026-12-11T16:23:00.995135+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "endpadmin",
+      "src_ip": null,
+      "detail": "as root: /usr/bin/journalctl -u ssh --since '2026-12-11 16:04' --until '2026-12-11 16:07' --no-pager (tty pts/0)",
+      "line_no": 42
+    },
+    {
+      "timestamp": "2026-12-11T16:23:03.678959+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "endpadmin",
+      "src_ip": null,
+      "detail": "as root: /usr/bin/journalctl --since '2026-12-11 16:04' --until '2026-12-11 16:07:30' --no-pager (tty pts/0)",
+      "line_no": 45
+    },
+    {
+      "timestamp": "2026-12-11T16:28:20.295109+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_accepted",
+      "user": "labtest",
+      "src_ip": "192.168.50.1",
+      "detail": "password",
+      "line_no": 48
+    },
+    {
+      "timestamp": "2026-12-11T16:29:41.194059+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_disconnect",
+      "user": "labtest",
+      "src_ip": "192.168.50.1",
+      "detail": "",
+      "line_no": 51
+    },
+    {
+      "timestamp": "2026-12-11T16:30:16.154092+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_accepted",
+      "user": "labtest",
+      "src_ip": "192.168.50.1",
+      "detail": "password",
+      "line_no": 53
+    },
+    {
+      "timestamp": "2026-12-11T16:30:46.082114+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_disconnect",
+      "user": "labtest",
+      "src_ip": "192.168.50.1",
+      "detail": "",
+      "line_no": 56
+    },
+    {
+      "timestamp": "2026-12-11T16:31:25.667680+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_failed",
+      "user": "labtest",
+      "src_ip": "192.168.50.10",
+      "detail": "port 39716",
+      "line_no": 59
+    },
+    {
+      "timestamp": "2026-12-11T16:31:30.418458+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_failed",
+      "user": "labtest",
+      "src_ip": "192.168.50.10",
+      "detail": "port 39722",
+      "line_no": 62
+    },
+    {
+      "timestamp": "2026-12-11T16:31:35.513702+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_failed",
+      "user": "labtest",
+      "src_ip": "192.168.50.10",
+      "detail": "port 54776",
+      "line_no": 65
+    },
+    {
+      "timestamp": "2026-12-11T16:31:40.605986+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_failed",
+      "user": "labtest",
+      "src_ip": "192.168.50.10",
+      "detail": "port 54780",
+      "line_no": 68
+    },
+    {
+      "timestamp": "2026-12-11T16:31:43.939954+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_accepted",
+      "user": "labtest",
+      "src_ip": "192.168.50.10",
+      "detail": "password",
+      "line_no": 70
+    },
+    {
+      "timestamp": "2026-12-11T16:31:44.278080+00:00",
+      "host": "endpoint-01",
+      "kind": "sudo",
+      "user": "labtest",
+      "src_ip": null,
+      "detail": "as root: /usr/bin/id (no tty)",
+      "line_no": 72
+    },
+    {
+      "timestamp": "2026-12-11T16:31:44.280569+00:00",
+      "host": "endpoint-01",
+      "kind": "ssh_disconnect",
+      "user": "labtest",
+      "src_ip": "192.168.50.10",
+      "detail": "",
+      "line_no": 76
+    }
+  ],
+  "alerts": [
+    {
+      "rule": "NEW_USER",
+      "severity": "medium",
+      "timestamp": "2026-12-11T16:04:31.054026+00:00",
+      "message": "new local account created: labtest",
+      "src_ip": null,
+      "user": "labtest"
+    },
+    {
+      "rule": "WATCHED_USER_SUDO",
+      "severity": "medium",
+      "timestamp": "2026-12-11T16:07:11.616200+00:00",
+      "message": "sudo by watched account labtest: as root: /usr/bin/id (tty pts/1)",
+      "src_ip": null,
+      "user": "labtest"
+    },
+    {
+      "rule": "NEW_USER",
+      "severity": "medium",
+      "timestamp": "2026-12-11T16:07:42.663519+00:00",
+      "message": "new local account created: tempuser",
+      "src_ip": null,
+      "user": "tempuser"
+    },
+    {
+      "rule": "UNUSUAL_SOURCE_IP",
+      "severity": "medium",
+      "timestamp": "2026-12-11T16:10:30.614215+00:00",
+      "message": "SSH login for labtest from 192.168.50.10, not in allowlist ['192.168.50.1']",
+      "src_ip": "192.168.50.10",
+      "user": "labtest"
+    },
+    {
+      "rule": "BRUTE_FORCE",
+      "severity": "medium",
+      "timestamp": "2026-12-11T16:31:35.513702+00:00",
+      "message": "3 failed SSH logins from 192.168.50.10 within 120s (last target user: labtest)",
+      "src_ip": "192.168.50.10",
+      "user": "labtest"
+    },
+    {
+      "rule": "SUCCESS_AFTER_FAILURES",
+      "severity": "high",
+      "timestamp": "2026-12-11T16:31:43.939954+00:00",
+      "message": "successful SSH login for labtest from 192.168.50.10 after a brute-force alert from the same IP",
+      "src_ip": "192.168.50.10",
+      "user": "labtest"
+    },
+    {
+      "rule": "UNUSUAL_SOURCE_IP",
+      "severity": "medium",
+      "timestamp": "2026-12-11T16:31:43.939954+00:00",
+      "message": "SSH login for labtest from 192.168.50.10, not in allowlist ['192.168.50.1']",
+      "src_ip": "192.168.50.10",
+      "user": "labtest"
+    },
+    {
+      "rule": "WATCHED_USER_SUDO",
+      "severity": "medium",
+      "timestamp": "2026-12-11T16:31:44.278080+00:00",
+      "message": "sudo by watched account labtest: as root: /usr/bin/id (no tty)",
+      "src_ip": null,
+      "user": "labtest"
+    }
+  ]
+}

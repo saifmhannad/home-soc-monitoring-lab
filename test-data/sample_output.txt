@@ -1,0 +1,56 @@
+========================================================================
+AUTH LOG ANALYSIS REPORT - Home SOC Monitoring Lab
+========================================================================
+Source file   : test-data/sample_auth.log
+Lines read    : 77  (parsed 77, skipped malformed 0)
+Events found  : 26
+Time range    : 2026-12-11T16:04:26.510643+00:00  ->  2026-12-11T16:31:44.280569+00:00
+
+Failed SSH logins by source IP
+----------------------------------------
+  192.168.50.10        4
+
+Failed SSH logins by username
+----------------------------------------
+  labtest              4
+
+Accounts with repeated failures
+----------------------------------------
+  labtest      4 failures  2026-12-11T16:31:25.667680+00:00 -> 2026-12-11T16:31:40.605986+00:00
+
+Event timeline (22 events, UTC)
+----------------------------------------
+  2026-12-11 16:04:26  sudo              user=endpadmin  ip=-               as root: /usr/sbin/adduser --gecos  labtest (tty pts/0)
+  2026-12-11 16:04:31  user_added        user=labtest    ip=-               
+  2026-12-11 16:05:18  sudo              user=endpadmin  ip=-               as root: /usr/sbin/usermod -aG sudo labtest (tty pts/0)
+  2026-12-11 16:06:23  ssh_accepted      user=labtest    ip=192.168.50.1    password
+  2026-12-11 16:07:11  sudo              user=labtest    ip=-               as root: /usr/bin/id (tty pts/1)
+  2026-12-11 16:07:42  sudo              user=endpadmin  ip=-               as root: /usr/sbin/useradd -m -s /bin/bash tempuser (tty pts/0)
+  2026-12-11 16:07:42  user_added        user=tempuser   ip=-               
+  2026-12-11 16:07:47  sudo              user=endpadmin  ip=-               as root: /usr/sbin/userdel -r tempuser (tty pts/0)
+  2026-12-11 16:07:47  user_deleted      user=tempuser   ip=-               
+  2026-12-11 16:07:52  sudo              user=endpadmin  ip=-               as root: /usr/bin/tee -a /opt/soc-lab/fim-test.txt (tty pts/0)
+  2026-12-11 16:10:30  ssh_accepted      user=labtest    ip=192.168.50.10   password
+  2026-12-11 16:22:41  sudo              user=endpadmin  ip=-               as root: /usr/bin/journalctl -u ssh --since '2026-12-11 16:04' --until '2026-12-11 16:07' --no-pager (tty pts/0)
+  2026-12-11 16:23:00  sudo              user=endpadmin  ip=-               as root: /usr/bin/journalctl -u ssh --since '2026-12-11 16:04' --until '2026-12-11 16:07' --no-pager (tty pts/0)
+  2026-12-11 16:23:03  sudo              user=endpadmin  ip=-               as root: /usr/bin/journalctl --since '2026-12-11 16:04' --until '2026-12-11 16:07:30' --no-pager (tty pts/0)
+  2026-12-11 16:28:20  ssh_accepted      user=labtest    ip=192.168.50.1    password
+  2026-12-11 16:30:16  ssh_accepted      user=labtest    ip=192.168.50.1    password
+  2026-12-11 16:31:25  ssh_failed        user=labtest    ip=192.168.50.10   port 39716
+  2026-12-11 16:31:30  ssh_failed        user=labtest    ip=192.168.50.10   port 39722
+  2026-12-11 16:31:35  ssh_failed        user=labtest    ip=192.168.50.10   port 54776
+  2026-12-11 16:31:40  ssh_failed        user=labtest    ip=192.168.50.10   port 54780
+  2026-12-11 16:31:43  ssh_accepted      user=labtest    ip=192.168.50.10   password
+  2026-12-11 16:31:44  sudo              user=labtest    ip=-               as root: /usr/bin/id (no tty)
+
+ALERTS (8)
+----------------------------------------
+  [MEDIUM  ] 2026-12-11 16:04:31  NEW_USER: new local account created: labtest
+  [MEDIUM  ] 2026-12-11 16:07:11  WATCHED_USER_SUDO: sudo by watched account labtest: as root: /usr/bin/id (tty pts/1)
+  [MEDIUM  ] 2026-12-11 16:07:42  NEW_USER: new local account created: tempuser
+  [MEDIUM  ] 2026-12-11 16:10:30  UNUSUAL_SOURCE_IP: SSH login for labtest from 192.168.50.10, not in allowlist ['192.168.50.1']
+  [MEDIUM  ] 2026-12-11 16:31:35  BRUTE_FORCE: 3 failed SSH logins from 192.168.50.10 within 120s (last target user: labtest)
+  [HIGH    ] 2026-12-11 16:31:43  SUCCESS_AFTER_FAILURES: successful SSH login for labtest from 192.168.50.10 after a brute-force alert from the same IP
+  [MEDIUM  ] 2026-12-11 16:31:43  UNUSUAL_SOURCE_IP: SSH login for labtest from 192.168.50.10, not in allowlist ['192.168.50.1']
+  [MEDIUM  ] 2026-12-11 16:31:44  WATCHED_USER_SUDO: sudo by watched account labtest: as root: /usr/bin/id (no tty)
+========================================================================

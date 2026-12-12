@@ -1,0 +1,77 @@
+2026-12-11T16:04:26.510643+00:00 endpoint-01 sudo: endpadmin : TTY=pts/0 ; PWD=/home/endpadmin ; USER=root ; COMMAND=/usr/sbin/adduser --gecos  labtest
+2026-12-11T16:04:26.985462+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by endpadmin(uid=1000)
+2026-12-11T16:04:29.163732+00:00 endpoint-01 groupadd[20784]: group added to /etc/group: name=labtest, GID=1001
+2026-12-11T16:04:29.356635+00:00 endpoint-01 groupadd[20784]: group added to /etc/gshadow: name=labtest
+2026-12-11T16:04:29.357915+00:00 endpoint-01 groupadd[20784]: new group: name=labtest, GID=1001
+2026-12-11T16:04:31.054026+00:00 endpoint-01 useradd[20791]: new user: name=labtest, UID=1001, GID=1001, home=/home/labtest, shell=/bin/bash, from=/dev/pts/1
+2026-12-11T16:04:56.640779+00:00 endpoint-01 passwd[20804]: pam_unix(passwd:chauthtok): password changed for labtest
+2026-12-11T16:04:56.648851+00:00 endpoint-01 chfn[20806]: changed user 'labtest' information
+2026-12-11T16:04:56.663570+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:05:18.531579+00:00 endpoint-01 sudo: endpadmin : TTY=pts/0 ; PWD=/home/endpadmin ; USER=root ; COMMAND=/usr/sbin/usermod -aG sudo labtest
+2026-12-11T16:05:18.532284+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by endpadmin(uid=1000)
+2026-12-11T16:05:18.538736+00:00 endpoint-01 usermod[20839]: add 'labtest' to group 'sudo'
+2026-12-11T16:05:18.539018+00:00 endpoint-01 usermod[20839]: add 'labtest' to shadow group 'sudo'
+2026-12-11T16:05:18.544580+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:06:23.560049+00:00 endpoint-01 sshd[20848]: Accepted password for labtest from 192.168.50.1 port 59704 ssh2
+2026-12-11T16:06:23.561643+00:00 endpoint-01 sshd[20848]: pam_unix(sshd:session): session opened for user labtest(uid=1001) by labtest(uid=0)
+2026-12-11T16:07:11.616200+00:00 endpoint-01 sudo:  labtest : TTY=pts/1 ; PWD=/home/labtest ; USER=root ; COMMAND=/usr/bin/id
+2026-12-11T16:07:11.616639+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by labtest(uid=1001)
+2026-12-11T16:07:11.618099+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:07:42.651368+00:00 endpoint-01 sudo: endpadmin : TTY=pts/0 ; PWD=/home/endpadmin ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash tempuser
+2026-12-11T16:07:42.652243+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by endpadmin(uid=1000)
+2026-12-11T16:07:42.663205+00:00 endpoint-01 useradd[20974]: new group: name=tempuser, GID=1002
+2026-12-11T16:07:42.663519+00:00 endpoint-01 useradd[20974]: new user: name=tempuser, UID=1002, GID=1002, home=/home/tempuser, shell=/bin/bash, from=/dev/pts/2
+2026-12-11T16:07:42.679301+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:07:47.686134+00:00 endpoint-01 sudo: endpadmin : TTY=pts/0 ; PWD=/home/endpadmin ; USER=root ; COMMAND=/usr/sbin/userdel -r tempuser
+2026-12-11T16:07:47.686899+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by endpadmin(uid=1000)
+2026-12-11T16:07:47.698135+00:00 endpoint-01 userdel[20986]: delete user 'tempuser'
+2026-12-11T16:07:47.699001+00:00 endpoint-01 userdel[20986]: removed group 'tempuser' owned by 'tempuser'
+2026-12-11T16:07:47.699068+00:00 endpoint-01 userdel[20986]: removed shadow group 'tempuser' owned by 'tempuser'
+2026-12-11T16:07:47.716822+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:07:52.723470+00:00 endpoint-01 sudo: endpadmin : TTY=pts/0 ; PWD=/home/endpadmin ; USER=root ; COMMAND=/usr/bin/tee -a /opt/soc-lab/fim-test.txt
+2026-12-11T16:07:52.724098+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by endpadmin(uid=1000)
+2026-12-11T16:07:52.725635+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:10:30.614215+00:00 endpoint-01 sshd[21006]: Accepted password for labtest from 192.168.50.10 port 56232 ssh2
+2026-12-11T16:10:30.615844+00:00 endpoint-01 sshd[21006]: pam_unix(sshd:session): session opened for user labtest(uid=1001) by labtest(uid=0)
+2026-12-11T16:11:49.287560+00:00 endpoint-01 sshd[21074]: Received disconnect from 192.168.50.10 port 56232:11: disconnected by user
+2026-12-11T16:11:49.287656+00:00 endpoint-01 sshd[21074]: Disconnected from user labtest 192.168.50.10 port 56232
+2026-12-11T16:11:49.287962+00:00 endpoint-01 sshd[21006]: pam_unix(sshd:session): session closed for user labtest
+2026-12-11T16:22:41.512836+00:00 endpoint-01 sudo: endpadmin : TTY=pts/0 ; PWD=/home/endpadmin ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh --since '2026-12-11 16:04' --until '2026-12-11 16:07' --no-pager
+2026-12-11T16:22:41.514690+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by endpadmin(uid=1000)
+2026-12-11T16:22:41.517392+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:23:00.995135+00:00 endpoint-01 sudo: endpadmin : TTY=pts/0 ; PWD=/home/endpadmin ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh --since '2026-12-11 16:04' --until '2026-12-11 16:07' --no-pager
+2026-12-11T16:23:00.995838+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by endpadmin(uid=1000)
+2026-12-11T16:23:00.999093+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:23:03.678959+00:00 endpoint-01 sudo: endpadmin : TTY=pts/0 ; PWD=/home/endpadmin ; USER=root ; COMMAND=/usr/bin/journalctl --since '2026-12-11 16:04' --until '2026-12-11 16:07:30' --no-pager
+2026-12-11T16:23:03.679597+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by endpadmin(uid=1000)
+2026-12-11T16:23:03.684160+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:28:20.295109+00:00 endpoint-01 sshd[21175]: Accepted password for labtest from 192.168.50.1 port 56729 ssh2
+2026-12-11T16:28:20.296591+00:00 endpoint-01 sshd[21175]: pam_unix(sshd:session): session opened for user labtest(uid=1001) by labtest(uid=0)
+2026-12-11T16:29:41.165565+00:00 endpoint-01 sshd[21233]: Received disconnect from 192.168.50.1 port 56729:11: disconnected by user
+2026-12-11T16:29:41.194059+00:00 endpoint-01 sshd[21233]: Disconnected from user labtest 192.168.50.1 port 56729
+2026-12-11T16:29:41.194419+00:00 endpoint-01 sshd[21175]: pam_unix(sshd:session): session closed for user labtest
+2026-12-11T16:30:16.154092+00:00 endpoint-01 sshd[21247]: Accepted password for labtest from 192.168.50.1 port 64835 ssh2
+2026-12-11T16:30:16.155389+00:00 endpoint-01 sshd[21247]: pam_unix(sshd:session): session opened for user labtest(uid=1001) by labtest(uid=0)
+2026-12-11T16:30:46.081983+00:00 endpoint-01 sshd[21307]: Received disconnect from 192.168.50.1 port 64835:11: disconnected by user
+2026-12-11T16:30:46.082114+00:00 endpoint-01 sshd[21307]: Disconnected from user labtest 192.168.50.1 port 64835
+2026-12-11T16:30:46.082566+00:00 endpoint-01 sshd[21247]: pam_unix(sshd:session): session closed for user labtest
+2026-12-11T16:31:23.632529+00:00 endpoint-01 sshd[21319]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.50.10  user=labtest
+2026-12-11T16:31:25.667680+00:00 endpoint-01 sshd[21319]: Failed password for labtest from 192.168.50.10 port 39716 ssh2
+2026-12-11T16:31:26.533047+00:00 endpoint-01 sshd[21319]: Connection closed by authenticating user labtest 192.168.50.10 port 39716 [preauth]
+2026-12-11T16:31:28.700232+00:00 endpoint-01 sshd[21321]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.50.10  user=labtest
+2026-12-11T16:31:30.418458+00:00 endpoint-01 sshd[21321]: Failed password for labtest from 192.168.50.10 port 39722 ssh2
+2026-12-11T16:31:31.600643+00:00 endpoint-01 sshd[21321]: Connection closed by authenticating user labtest 192.168.50.10 port 39722 [preauth]
+2026-12-11T16:31:33.773128+00:00 endpoint-01 sshd[21323]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.50.10  user=labtest
+2026-12-11T16:31:35.513702+00:00 endpoint-01 sshd[21323]: Failed password for labtest from 192.168.50.10 port 54776 ssh2
+2026-12-11T16:31:36.671996+00:00 endpoint-01 sshd[21323]: Connection closed by authenticating user labtest 192.168.50.10 port 54776 [preauth]
+2026-12-11T16:31:38.846608+00:00 endpoint-01 sshd[21325]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.50.10  user=labtest
+2026-12-11T16:31:40.605986+00:00 endpoint-01 sshd[21325]: Failed password for labtest from 192.168.50.10 port 54780 ssh2
+2026-12-11T16:31:41.745924+00:00 endpoint-01 sshd[21325]: Connection closed by authenticating user labtest 192.168.50.10 port 54780 [preauth]
+2026-12-11T16:31:43.939954+00:00 endpoint-01 sshd[21327]: Accepted password for labtest from 192.168.50.10 port 35640 ssh2
+2026-12-11T16:31:43.941396+00:00 endpoint-01 sshd[21327]: pam_unix(sshd:session): session opened for user labtest(uid=1001) by labtest(uid=0)
+2026-12-11T16:31:44.278080+00:00 endpoint-01 sudo:  labtest : PWD=/home/labtest ; USER=root ; COMMAND=/usr/bin/id
+2026-12-11T16:31:44.278274+00:00 endpoint-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by labtest(uid=1001)
+2026-12-11T16:31:44.279077+00:00 endpoint-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T16:31:44.280385+00:00 endpoint-01 sshd[21385]: Received disconnect from 192.168.50.10 port 35640:11: disconnected by user
+2026-12-11T16:31:44.280569+00:00 endpoint-01 sshd[21385]: Disconnected from user labtest 192.168.50.10 port 35640
+2026-12-11T16:31:44.281045+00:00 endpoint-01 sshd[21327]: pam_unix(sshd:session): session closed for user labtest
